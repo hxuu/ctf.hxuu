@@ -1,305 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HxuuVault • About</title>
+    <meta name="description" content="About the HxuuVault CTF challenge archive.">
+    <title>HxuuVault - About</title>
+    <link rel="preload" href="fonts/Web437_IBM_VGA_8x16.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="theme.css">
     <style>
-        @font-face {
-            font-family: "ibm vga";
-            src: url("fonts/web437_ibm_vga_8x16.woff") format("woff");
-        }
-
-        @import url("https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@5.2.8/index.css");
-
-        :root {
-            --bg: #050505;
-            --panel: #0d0d0d;
-            --border: #444444;
-            --border-light: #777777;
-
-            --text: #e0e0e0;
-            --muted: #a0a0a0;
-
-            /* Updated Yellow Palette to match Landing Page */
-            --amber: #d6b04a;
-            /* Main accent color */
-            --amber-light: #ffd26b;
-            /* Bright highlight (matches landing prompt & cursor) */
-            --amber-dim: #1f1a0b;
-            /* Dark amber background tint for hover states */
-            --amber-border: #8a6b14;
-            /* Terminal button border tone */
-            --amber-border-hover: #c79a2d;
-            /* Terminal button hover border tone */
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: "ibm vga", monospace;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
             overflow-x: hidden;
         }
-
-        /* Global CRT Overlay Effects */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(to bottom,
-                    rgba(255, 255, 255, .025),
-                    rgba(255, 255, 255, .025) 1px,
-                    transparent 2px,
-                    transparent 4px);
-            opacity: .18;
-            z-index: 999;
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            opacity: .03;
-            background: white;
-            z-index: 998;
-        }
-
-        /****************************************************/
-        /* TOP BAR & BORDERS                                */
-        /****************************************************/
 
         .topbar {
             display: flex;
             justify-content: space-between;
-            /* Pushes first child left, second child right */
             align-items: center;
+            gap: 18px;
+            margin: 8px 8px 0;
             padding: 12px 20px;
             background: var(--panel);
-            border: 2px solid var(--border);
-            margin: 8px 8px 0 8px;
+            border: 2px solid var(--border-strong);
+        }
+
+        .logo a,
+        .navbar a,
+        .back-link {
+            color: var(--text);
+            text-decoration: none;
         }
 
         .logo a {
-            text-decoration: none;
-            color: var(--text);
-            font-size: 1.2rem;
-            font-weight: bold;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
         }
 
-        .logo-icon {
-            color: var(--amber);
-        }
-
-        .logo a:hover {
-            color: var(--amber);
+        .logo-mark,
+        .subtitle,
+        ul li::before,
+        .back-link {
+            color: var(--primary);
         }
 
         .navbar a {
-            text-decoration: none;
-            color: var(--text);
-            align-items: center;
-            font-size: 0.95rem;
-            border: 1px solid var(--border);
-            padding: 6px 12px;
-            background: #141414;
-            transition: all 0.15s;
+            display: inline-flex;
+            padding: 7px 12px;
+            background: var(--panel3);
+            border: 1px solid var(--border-strong);
+            color: var(--muted-text);
         }
 
-        .navbar a:hover {
-            color: var(--amber);
-            border-color: var(--amber);
+        .logo a:hover,
+        .navbar a:hover,
+        .back-link:hover {
+            color: var(--primary);
         }
 
-
-        /* Main Container */
         .container {
-            max-width: 860px;
+            max-width: 880px;
             margin: 40px auto;
             padding: 0 20px;
-            flex: 1;
         }
 
-        /* Terminal Window Frame */
         .window {
-            border: 2px solid #565656;
             background: var(--panel);
-            box-shadow: 0 0 0 2px black, 0 0 40px rgba(0, 0, 0, .55);
-            margin-bottom: 40px;
+            border: 2px solid var(--border-strong);
+            box-shadow: var(--shadow);
         }
 
         .window-titlebar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            min-height: 42px;
             padding: 0 12px;
-            height: 42px;
-            background: var(--amber);
-            color: black;
+            background: var(--accent);
             border-bottom: 2px solid black;
-            font-weight: bold;
+            color: var(--accent-text);
+            font-weight: 700;
         }
 
         .window-body {
-            padding: 32px;
-            line-height: 1.8;
-            color: #d4d4d4;
+            padding: 30px;
+            color: var(--muted-text);
+            line-height: 1.75;
         }
 
-        .window-body h1 {
-            font-family: "cmu serif", serif;
-            font-weight: normal;
-            font-size: 2.8rem;
+        h1 {
+            margin: 0 0 18px;
             color: var(--text);
-            margin-bottom: 20px;
-            line-height: 1.2;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.4rem, 6vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.1;
         }
 
         .subtitle {
-            color: var(--amber);
-            font-size: 1rem;
+            margin-bottom: 28px;
             text-transform: uppercase;
-            margin-bottom: 30px;
-            letter-spacing: 1px;
         }
 
-        /* Content Formatting */
         p {
-            margin-bottom: 20px;
+            margin: 0 0 18px;
         }
 
         .panel {
-            margin: 28px 0;
-            border: 2px solid var(--border);
-            background: #0d0d0d;
+            margin: 26px 0;
+            background: var(--panel3);
+            border: 2px solid var(--border-strong);
         }
 
         .panel-title {
-            background: #171717;
-            color: var(--amber);
             padding: 10px 16px;
-            border-bottom: 2px solid var(--border);
-            text-transform: uppercase;
-            font-size: 0.9rem;
+            background: var(--accent);
+            border-bottom: 2px solid var(--border-strong);
+            color: var(--accent-text);
+            font-weight: 700;
         }
 
         .panel-content {
-            padding: 20px;
+            padding: 18px;
         }
 
         ul {
-            list-style-type: none;
-            padding-left: 0;
+            padding: 0;
+            margin: 0;
+            list-style: none;
         }
 
-        ul li {
+        li {
             position: relative;
-            padding-left: 24px;
             margin-bottom: 12px;
+            padding-left: 24px;
         }
 
-        ul li::before {
-            content: "■";
+        li::before {
+            content: "#";
             position: absolute;
             left: 0;
-            color: var(--amber);
-            font-size: 0.8rem;
         }
 
-        .back-link {
-            display: inline-block;
-            margin-top: 10px;
-            color: var(--amber);
-            text-decoration: none;
-            transition: color 0.15s;
-        }
+        @media (max-width: 640px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                margin: 0;
+                border-left: 0;
+                border-right: 0;
+            }
 
-        .back-link:hover {
-            color: var(--amber-light);
-        }
-
-        ::selection {
-            background: var(--amber);
-            color: black;
+            .window-body {
+                padding: 22px;
+            }
         }
     </style>
 </head>
 
 <body>
-
     <header class="topbar">
         <div class="logo">
-            <a href="browse.html">
-                <span>■</span> HxuuVault
-            </a>
+            <a href="index.html"><span class="logo-mark">[ ]</span> HxuuVault</a>
         </div>
-        <nav class="navbar">
-            <a href="browse.html">← Back to Browse</a>
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="browse.html">&lt; Back to Browse</a>
         </nav>
     </header>
 
     <main class="container">
         <article class="window">
-
             <div class="window-titlebar">
-                <span>C:\> ABOUT_HXUUVAULT.EXE</span>
+                <span>C:\&gt; ABOUT_HXUUVAULT.EXE</span>
                 <span>[SYS_INFO]</span>
             </div>
 
             <div class="window-body">
                 <h1>Origins of HxuuVault</h1>
-                <div class="subtitle">// ARCHIVE ENTRY #001 — SYSTEM HISTORY</div>
+                <div class="subtitle">// ARCHIVE ENTRY #001 - SYSTEM HISTORY</div>
 
-                <p>
-                    HxuuVault began as a personal archive—a dark, local directory where notes, reverse-engineering
-                    experiments, and security research challenges were compiled over years of hands-on practice.
-                </p>
+                <p>HxuuVault is a static archive for CTF challenges I authored across community initiatives and events.</p>
 
-                <p>
-                    Most traditional platforms scatter challenges across fragmented interfaces or temporary servers.
-                    HxuuVault was built to solve that problem: a singular, permanent vault designed with a retro
-                    terminal interface to keep the focus strictly on technical problem-solving.
-                </p>
+                <p>The site keeps challenge metadata, public source references, and writeup links in one lightweight interface while preserving the terminal-style theme of the original vault.</p>
 
                 <section class="panel">
                     <div class="panel-title">[ CORE OBJECTIVES ]</div>
                     <div class="panel-content">
                         <ul>
-                            <li><strong>Hands-On Learning:</strong> Real-world scenarios spanning Web, Binary
-                                Exploitation, Reverse Engineering, and Cryptography.</li>
-                            <li><strong>Preservation:</strong> Storing unique vulnerability patterns and challenge sets
-                                in an accessible, structured format.</li>
-                            <li><strong>Minimalist Interface:</strong> A retro CRT environment free from distractions,
-                                ads, or bloated telemetry.</li>
+                            <li><strong>Preservation:</strong> keep authored challenges discoverable after event infrastructure goes offline.</li>
+                            <li><strong>Navigation:</strong> group challenges by event or initiative instead of only technical category.</li>
+                            <li><strong>Static delivery:</strong> publish a fast GitHub Pages site without shipping private challenge material.</li>
                         </ul>
                     </div>
                 </section>
 
-                <p>
-                    Whether you are here to test your skills, analyze code artifacts, or sharpen your offensive and
-                    defensive security knowledge, every entry in this vault was crafted with intent.
-                </p>
+                <p>Every entry is structured for quick browsing first, with deeper challenge briefings available from the vault index.</p>
 
                 <a href="browse.html" class="back-link">&gt; Return to Challenge Vault</a>
             </div>
-
         </article>
     </main>
-
 </body>
 
 </html>

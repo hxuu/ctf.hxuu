@@ -1,141 +1,156 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HxuuVault • OAuth Account Takeover</title>
+    <meta name="description" content="HxuuVault challenge briefing.">
+    <title>HxuuVault - Challenge</title>
+    <link rel="preload" href="fonts/Web437_IBM_VGA_8x16.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="challenge.css">
+    <script src="challenge.js" defer></script>
 </head>
 
 <body>
-
     <header class="topbar">
         <div class="logo">
-            <a href="index.html">HxuuVault</a>
+            <a href="index.html"><span class="logo-mark">[ ]</span> HxuuVault</a>
         </div>
 
         <div class="breadcrumbs">
-            <a href="challenges.html">← Browse Challenges</a>
+            <a href="browse.html">&lt; Browse Challenges</a>
         </div>
 
-        <nav>
+        <nav aria-label="Primary navigation">
             <a href="about.html">About</a>
         </nav>
     </header>
 
     <main class="workspace">
-
-        <article class="window">
-
-            <!-- Window Titlebar -->
+        <article class="window" id="challenge-window" aria-live="polite" aria-busy="true">
             <div class="window-titlebar">
                 <div class="window-title">
-                    <span class="window-icon">■</span>
-                    <span id="window-name">C:\> RUN OAUTH.EXE</span>
+                    <span class="window-icon" aria-hidden="true">#</span>
+                    <span id="window-name">C:\&gt; RUN CHALLENGE.EXE</span>
                 </div>
-                <div class="window-buttons">
-                    <button>-</button>
-                    <button>□</button>
-                    <button>×</button>
+                <div class="window-buttons" aria-label="Window controls">
+                    <button type="button" id="minimize-btn" aria-label="Collapse briefing">-</button>
+                    <button type="button" id="maximize-btn" aria-label="Toggle full width">□</button>
+                    <button type="button" id="close-btn" aria-label="Return to browse">x</button>
                 </div>
             </div>
 
-            <!-- Window Body -->
             <div class="window-body">
+                <div id="loading-state" class="system-state">loading challenge briefing...</div>
 
-                <!-- 1. Challenge Header & Metadata -->
-                <section class="challenge-header">
-                    <h1 id="title">OAuth Account Takeover</h1>
-                    <div class="metadata-line">
-                        <span id="category">WEB</span> • <span id="difficulty">HARD</span> • <span id="points">500 PTS</span> • <span id="solves">12 SOLVES</span>
-                    </div>
-                </section>
-
-                <hr class="divider">
-
-                <!-- 2. Description -->
-                <section class="panel">
-                    <div class="panel-title">[ DESCRIPTION ]</div>
-                    <div id="description" class="panel-content">
-                        OAuth implementation featuring redirect URI validation issues. Analyze the authentication flow to locate misconfigurations.
-                    </div>
-                </section>
-
-                <hr class="divider">
-
-                <!-- 3. Attachments -->
-                <section class="panel">
-                    <div class="panel-title">[ ATTACHMENTS ]</div>
-                    <div class="panel-content">
-                        <ul id="downloads" class="file-list">
-                            <li>
-                                <a href="#" download>
-                                    <span class="icon">💾</span> chall.tar.gz
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" download>
-                                    <span class="icon">📄</span> docker-compose.yml
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </section>
-
-                <hr class="divider">
-
-                <!-- 4. Connection Info -->
-                <section class="panel">
-                    <div class="panel-title">[ CONNECTION INFO ]</div>
-                    <div class="panel-content">
-                        <div class="connection-box">
-                            <code>nc challenge.hxuu.vault 1337</code>
-                            <!-- Or web link format: -->
-                            <!-- <a href="http://challenge.hxuu.vault:8080" target="_blank" class="instance-link">http://challenge.hxuu.vault:8080</a> -->
+                <div id="challenge-content" class="hidden">
+                    <section class="overview">
+                        <img id="thumbnail" class="thumbnail" src="" alt="" loading="eager" decoding="async" width="640" height="400">
+                        <div class="metadata">
+                            <h1 id="title"></h1>
+                            <table>
+                                <tbody>
+                                    <tr>
+                                        <td>Event</td>
+                                        <td id="event"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Category</td>
+                                        <td id="category"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Difficulty</td>
+                                        <td id="difficulty"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Points</td>
+                                        <td id="points"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Solves</td>
+                                        <td id="solves"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Author</td>
+                                        <td id="author"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Status</td>
+                                        <td id="status"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                    </div>
-                </section>
+                    </section>
 
-                <hr class="divider">
-
-                <!-- 5. Hints -->
-                <section class="panel">
-                    <div class="panel-title">[ HINTS ]</div>
-                    <div id="hints" class="panel-content">
-                        <details>
-                            <summary>Hint #1</summary>
-                            <p>Read RFC6749 carefully regarding redirect URI matching rules.</p>
-                        </details>
-                        <details>
-                            <summary>Hint #2</summary>
-                            <p>Observe how parameter parsing behaves when multiple redirect parameters are supplied.</p>
-                        </details>
-                    </div>
-                </section>
-
-                <hr class="divider">
-
-                <!-- 6. Flag Submission Area -->
-                <section class="panel submit-panel">
-                    <div class="panel-title">[ SUBMIT FLAG ]</div>
-                    <div class="panel-content">
-                        <div class="submit-row">
-                            <span class="prompt">&gt;</span>
-                            <input id="flag" type="text" placeholder="hxuu{...}" autocomplete="off" spellcheck="false">
-                            <button type="button" id="submit-btn">SUBMIT</button>
+                    <section class="stats" aria-label="Challenge summary">
+                        <div>
+                            <strong id="stat-event"></strong>
+                            Event
                         </div>
-                    </div>
-                </section>
+                        <div>
+                            <strong id="stat-difficulty"></strong>
+                            Difficulty
+                        </div>
+                        <div>
+                            <strong id="stat-category"></strong>
+                            Category
+                        </div>
+                    </section>
 
+                    <section class="panel">
+                        <div class="panel-title">[ DESCRIPTION ]</div>
+                        <p id="description" class="panel-content"></p>
+                    </section>
+
+                    <section class="panel" id="topics-panel">
+                        <div class="panel-title">[ TOPICS ]</div>
+                        <div id="topics" class="panel-content tag-row"></div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-title">[ SOURCE FILES ]</div>
+                        <div class="panel-content">
+                            <ul id="downloads" class="file-list"></ul>
+                        </div>
+                    </section>
+
+                    <section class="panel" id="connection-panel">
+                        <div class="panel-title">[ CONNECTION INFO ]</div>
+                        <div class="panel-content">
+                            <div class="connection-box">
+                                <code id="connection"></code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel" id="links-panel">
+                        <div class="panel-title">[ LINKS ]</div>
+                        <div class="panel-content">
+                            <ul id="links" class="file-list"></ul>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-title">[ HINTS ]</div>
+                        <div id="hints" class="panel-content hint-list"></div>
+                    </section>
+
+                    <section class="panel submit-panel">
+                        <div class="panel-title">[ SUBMIT FLAG ]</div>
+                        <div class="panel-content">
+                            <div class="submit-row">
+                                <span class="prompt">&gt;</span>
+                                <input id="flag" type="text" placeholder="hxuu{...}" autocomplete="off" spellcheck="false">
+                                <button type="button" id="submit-btn">SUBMIT</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
             </div>
-
         </article>
-
     </main>
-
-    <script src="challenge.js"></script>
-
 </body>
 
 </html>

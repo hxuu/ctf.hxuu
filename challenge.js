@@ -1,283 +1,220 @@
-const CHALLENGES = {
-    "oauth": {
-        filename: "oauth.exe",
-        title: "OAuth Account Takeover",
-
-        thumbnail: "thumbs/oauth.webp",
-
-        category: "Web",
-        difficulty: "Hard",
-        points: 500,
-        author: "hxuu",
-        solves: 12,
-
-        description:
-            "Exploit an OAuth2 implementation with subtle flaws involving redirect URI validation, authorization code handling and token exchange.",
-
-        files: [
-            "chall.tar.gz",
-            "docker-compose.yml"
-        ],
-
-        hints: [
-            "Read RFC6749 carefully.",
-            "Pay attention to redirect_uri validation."
-        ]
-    },
-
-    "funny-lfr": {
-
-        filename: "funny_lfr.exe",
-
-        title: "Funny LFR",
-
-        thumbnail: "thumbs/funny-lfr.webp",
-
-        category: "Web",
-
-        difficulty: "Easy",
-
-        points: 100,
-
-        author: "hxuu",
-
-        solves: 142,
-
-        description:
-            "Recover the hidden flag from a vulnerable PHP application exposing an unusual local file retrieval primitive.",
-
-        files: [
-            "chall.zip"
-        ],
-
-        hints: [
-            "PHP streams are interesting.",
-            "Not every path is normalized."
-        ]
-    },
-
-    "serial-killer": {
-
-        filename: "serial_killer.exe",
-
-        title: "Serial Killer",
-
-        thumbnail: "thumbs/serial.webp",
-
-        category: "Reverse",
-
-        difficulty: "Medium",
-
-        points: 300,
-
-        author: "hxuu",
-
-        solves: 38,
-
-        description:
-            "Reverse engineer a stripped executable and recover the serial verification routine.",
-
-        files: [
-            "serial.zip"
-        ],
-
-        hints: [
-            "Look for strcmp.",
-            "The validation routine is not obfuscated."
-        ]
-    }
-};
-
-
-/****************************************************/
-/* Helpers                                           */
-/****************************************************/
+const DATA_URL = "challenges.json";
 
 function $(id) {
     return document.getElementById(id);
 }
 
-const params = new URLSearchParams(window.location.search);
-
-const id = params.get("id");
-
-
-if (!id || !(id in CHALLENGES)) {
-
-    window.location.href = "challenges.html";
-
+function formatPoints(points) {
+    return points == null ? "N/A" : `${points} PTS`;
 }
 
-const challenge = CHALLENGES[id];
+function formatSolves(solves) {
+    return solves == null ? "N/A" : `${solves} SOLVES`;
+}
 
+function renderFiles(files) {
+    const downloads = $("downloads");
 
-/****************************************************/
-/* Populate page                                    */
-/****************************************************/
+    if (!files || files.length === 0) {
+        downloads.innerHTML = `<li><span>No source files archived.</span></li>`;
+        return;
+    }
 
-document.title = challenge.title + " • HxuuVault";
+    downloads.innerHTML = "";
+    files.forEach((file) => {
+        const li = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = file.label;
+        li.appendChild(label);
 
-$("window-name").textContent = challenge.filename;
+        if (file.path) {
+            const path = document.createElement("span");
+            path.className = "file-path";
+            path.textContent = file.path;
+            li.appendChild(path);
+        }
 
-$("title").textContent = challenge.title;
+        downloads.appendChild(li);
+    });
+}
 
-$("thumbnail").src = challenge.thumbnail;
+function renderLinks(links) {
+    const panel = $("links-panel");
+    const list = $("links");
 
-$("thumbnail").alt = challenge.title;
+    if (!links || links.length === 0) {
+        panel.hidden = true;
+        list.innerHTML = "";
+        return;
+    }
 
-$("category").textContent = challenge.category;
+    panel.hidden = false;
+    list.innerHTML = "";
+    links.forEach((link) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = link.label;
+        li.appendChild(a);
+        list.appendChild(li);
+    });
+}
 
-$("difficulty").textContent = challenge.difficulty;
+function renderHints(hints) {
+    const container = $("hints");
 
-$("points").textContent = challenge.points;
+    if (!hints || hints.length === 0) {
+        container.innerHTML = `<p>No hints archived.</p>`;
+        return;
+    }
 
-$("author").textContent = challenge.author;
+    container.innerHTML = "";
+    hints.forEach((hint, index) => {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        const content = document.createElement("p");
 
-$("solves").textContent = challenge.solves;
+        summary.textContent = `Hint #${index + 1}`;
+        content.textContent = hint;
 
-$("description").textContent = challenge.description;
+        details.append(summary, content);
+        container.appendChild(details);
+    });
+}
 
+function renderTopics(topics) {
+    const panel = $("topics-panel");
+    const container = $("topics");
 
-/****************************************************/
-/* Downloads                                         */
-/****************************************************/
+    if (!topics || topics.length === 0) {
+        panel.hidden = true;
+        container.innerHTML = "";
+        return;
+    }
 
-const downloads = $("downloads");
+    panel.hidden = false;
+    container.innerHTML = "";
+    topics.forEach((topic) => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = topic;
+        container.appendChild(tag);
+    });
+}
 
-downloads.innerHTML = "";
+function renderConnection(connection) {
+    const panel = $("connection-panel");
+    const code = $("connection");
 
-challenge.files.forEach(file => {
+    if (!connection || !connection.value) {
+        panel.hidden = true;
+        code.textContent = "";
+        return;
+    }
 
-    const li = document.createElement("li");
+    panel.hidden = false;
+    code.textContent = `${connection.label}: ${connection.value}`;
+}
 
-    const a = document.createElement("a");
+function renderChallenge(challenge) {
+    document.title = `${challenge.title} - HxuuVault`;
 
-    a.href = "#";
+    $("window-name").textContent = `C:\\> RUN ${challenge.filename.toUpperCase()}`;
+    $("title").textContent = challenge.title;
+    $("event").textContent = challenge.event;
+    $("category").textContent = challenge.category;
+    $("difficulty").textContent = challenge.difficulty;
+    $("points").textContent = formatPoints(challenge.points);
+    $("solves").textContent = formatSolves(challenge.solves);
+    $("author").textContent = challenge.author;
+    $("status").textContent = challenge.status || "Archived";
+    $("description").textContent = challenge.description;
 
-    a.textContent = file;
+    $("stat-event").textContent = challenge.event;
+    $("stat-difficulty").textContent = challenge.difficulty;
+    $("stat-category").textContent = challenge.category;
 
-    li.appendChild(a);
+    const thumbnail = $("thumbnail");
+    thumbnail.src = challenge.thumbnail;
+    thumbnail.alt = challenge.thumbnailAlt;
 
-    downloads.appendChild(li);
+    renderTopics(challenge.topics);
+    renderFiles(challenge.files);
+    renderConnection(challenge.connection);
+    renderLinks(challenge.links);
+    renderHints(challenge.hints);
 
-});
+    $("loading-state").classList.add("hidden");
+    $("challenge-content").classList.remove("hidden");
+    $("challenge-window").setAttribute("aria-busy", "false");
+}
 
+function renderError(message) {
+    $("loading-state").textContent = message;
+    $("challenge-window").setAttribute("aria-busy", "false");
+}
 
-/****************************************************/
-/* Hints                                             */
-/****************************************************/
+async function init() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
 
-const hints = $("hints");
+    if (!id) {
+        window.location.href = "browse.html";
+        return;
+    }
 
-hints.innerHTML = "";
+    try {
+        const response = await fetch(DATA_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Failed to load ${DATA_URL}`);
 
-challenge.hints.forEach((hint, index) => {
+        const data = await response.json();
+        const challenge = (data.challenges || []).find((entry) => entry.id === id);
 
-    const details = document.createElement("details");
+        if (!challenge) {
+            renderError("challenge not found. returning to browse...");
+            window.setTimeout(() => {
+                window.location.href = "browse.html";
+            }, 900);
+            return;
+        }
 
-    const summary = document.createElement("summary");
+        renderChallenge(challenge);
+    } catch (error) {
+        renderError("could not load challenge briefing.");
+        console.error(error);
+    }
+}
 
-    summary.textContent = `Hint #${index + 1}`;
-
-    details.appendChild(summary);
-
-    details.append(hint);
-
-    hints.appendChild(details);
-
-});
-
-
-/****************************************************/
-/* Statistics                                        */
-/****************************************************/
-
-const stats = document.querySelector(".stats");
-
-stats.innerHTML = `
-
-<div>
-
-    <strong>${challenge.solves}</strong>
-
-    Solves
-
-</div>
-
-<div>
-
-    <strong>${challenge.difficulty}</strong>
-
-    Difficulty
-
-</div>
-
-<div>
-
-    <strong>${challenge.points}</strong>
-
-    Points
-
-</div>
-
-`;
-
-
-/****************************************************/
-/* Submit                                            */
-/****************************************************/
-
-const button = document.querySelector(".submit-row button");
-
-button.addEventListener("click", () => {
-
+$("submit-btn").addEventListener("click", () => {
     const flag = $("flag").value.trim();
 
     if (!flag) {
-
-        alert("Enter a flag.");
-
+        window.alert("Enter a flag.");
         return;
-
     }
 
-    button.textContent = "Verifying...";
+    $("submit-btn").textContent = "VERIFYING...";
+    $("submit-btn").disabled = true;
 
-    button.disabled = true;
-
-    setTimeout(() => {
-
-        alert("Backend not implemented yet.");
-
-        button.textContent = "Submit";
-
-        button.disabled = false;
-
-    }, 900);
-
+    window.setTimeout(() => {
+        window.alert("Backend verification is not implemented on the static archive.");
+        $("submit-btn").textContent = "SUBMIT";
+        $("submit-btn").disabled = false;
+    }, 700);
 });
 
-
-/****************************************************/
-/* Window buttons                                    */
-/****************************************************/
-
-const windowButtons = document.querySelectorAll(".window-buttons button");
-
-windowButtons[2].addEventListener("click", () => {
-
-    window.location.href = "challenges.html";
-
+$("close-btn").addEventListener("click", () => {
+    window.location.href = "browse.html";
 });
 
-windowButtons[1].addEventListener("click", () => {
-
-    document.querySelector(".window").classList.toggle("maximized");
-
+$("maximize-btn").addEventListener("click", () => {
+    $("challenge-window").classList.toggle("maximized");
 });
 
-windowButtons[0].addEventListener("click", () => {
-
-    document.querySelector(".window-body").classList.toggle("hidden");
-
+$("minimize-btn").addEventListener("click", () => {
+    $("challenge-content").classList.toggle("hidden");
 });
+
+init();

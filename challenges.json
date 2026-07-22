@@ -1,0 +1,468 @@
+{
+  "generatedFrom": "my-ctf-challenges",
+  "events": [
+    {
+      "id": "bunian-ctf",
+      "name": "Bunian CTF",
+      "description": "Weekly jeopardy-style challenges made for Algerian Tech Makers (ATM) - Bunian community."
+    },
+    {
+      "id": "clawtheflag",
+      "name": "ClawTheFlag",
+      "description": "A Moodle/WebFinger web exploitation challenge built around CVE-2025-26529."
+    },
+    {
+      "id": "ingehack-2026",
+      "name": "IngeHack 2k26",
+      "description": "Three web challenges from IngeHack 2k26."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "bunian-login-bypass",
+      "filename": "bunian_01_login.exe",
+      "title": "BunianCTF 1st Challenge",
+      "eventId": "bunian-ctf",
+      "event": "Bunian CTF",
+      "category": "Web",
+      "difficulty": "Easy",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Inactive",
+      "thumbnail": "thumbs/bunian-login.webp",
+      "thumbnailAlt": "A black and dark-purple CRT login terminal with a Node.js prompt, locked session text, and a blinking cursor.",
+      "description": "Can you log in? A compact Node.js web challenge centered on bypassing login logic.",
+      "sourcePath": "my-ctf-challenges/bunianCTF/challenge_1-COMPLETE",
+      "topics": ["Node.js", "login bypass", "web"],
+      "connection": {
+        "type": "web",
+        "value": "http://localhost:3000",
+        "label": "Local web app"
+      },
+      "files": [
+        {
+          "label": "README.md",
+          "path": "my-ctf-challenges/bunianCTF/challenge_1-COMPLETE/README.md"
+        },
+        {
+          "label": "index.js",
+          "path": "my-ctf-challenges/bunianCTF/challenge_1-COMPLETE/index.js"
+        },
+        {
+          "label": "package.json",
+          "path": "my-ctf-challenges/bunianCTF/challenge_1-COMPLETE/package.json"
+        }
+      ],
+      "links": [
+        {
+          "label": "Video writeup",
+          "href": "https://www.youtube.com/watch?v=dJUHntWbygU&t=4s"
+        }
+      ],
+      "hints": [
+        "Start from the request path that decides whether a session is authenticated.",
+        "Small login applications usually put the interesting branch close to the form handler."
+      ]
+    },
+    {
+      "id": "bunian-python-jail",
+      "filename": "bunian_02_jail.exe",
+      "title": "BunianCTF 2nd Challenge",
+      "eventId": "bunian-ctf",
+      "event": "Bunian CTF",
+      "category": "Jail",
+      "difficulty": "Medium",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Inactive",
+      "thumbnail": "thumbs/bunian-jail.webp",
+      "thumbnailAlt": "A dark-purple terminal jail cell made of ASCII bars with a Python prompt waiting for input.",
+      "description": "Can you escape the jail? Break out of a restricted Python service exposed over netcat.",
+      "sourcePath": "my-ctf-challenges/bunianCTF/challenge_2-COMPLETE",
+      "topics": ["Python", "jail escape", "sandbox"],
+      "connection": {
+        "type": "tcp",
+        "value": "nc localhost 5000",
+        "label": "Local netcat service"
+      },
+      "files": [
+        {
+          "label": "README.md",
+          "path": "my-ctf-challenges/bunianCTF/challenge_2-COMPLETE/README.md"
+        },
+        {
+          "label": "jail.py",
+          "path": "my-ctf-challenges/bunianCTF/challenge_2-COMPLETE/jail.py"
+        },
+        {
+          "label": "Dockerfile",
+          "path": "my-ctf-challenges/bunianCTF/challenge_2-COMPLETE/Dockerfile"
+        }
+      ],
+      "links": [
+        {
+          "label": "Video writeup",
+          "href": "https://www.youtube.com/watch?v=f8tD8QG347g"
+        }
+      ],
+      "hints": [
+        "Inventory which builtins and object paths still exist inside the sandbox.",
+        "Escapes often come from capabilities that were not intentionally exposed."
+      ]
+    },
+    {
+      "id": "bunian-profile-idor",
+      "filename": "bunian_03_profile.exe",
+      "title": "BunianCTF 3rd Challenge",
+      "eventId": "bunian-ctf",
+      "event": "Bunian CTF",
+      "category": "Web",
+      "difficulty": "Easy",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Inactive",
+      "thumbnail": "thumbs/bunian-profile.webp",
+      "thumbnailAlt": "A grayscale profile editor inside a dark-purple terminal window with an exposed user id field.",
+      "description": "Grandma asks you to change her profile. Inspect the Flask profile flow and find the authorization mistake.",
+      "sourcePath": "my-ctf-challenges/bunianCTF/challenge_3-COMPLETE",
+      "topics": ["Flask", "IDOR", "profile manipulation"],
+      "connection": {
+        "type": "web",
+        "value": "http://localhost:5000",
+        "label": "Local web app"
+      },
+      "files": [
+        {
+          "label": "README.md",
+          "path": "my-ctf-challenges/bunianCTF/challenge_3-COMPLETE/README.md"
+        },
+        {
+          "label": "app.py",
+          "path": "my-ctf-challenges/bunianCTF/challenge_3-COMPLETE/app.py"
+        },
+        {
+          "label": "Dockerfile",
+          "path": "my-ctf-challenges/bunianCTF/challenge_3-COMPLETE/Dockerfile"
+        }
+      ],
+      "links": [
+        {
+          "label": "Video writeup",
+          "href": "https://youtu.be/C5B_gA0bqXY"
+        }
+      ],
+      "hints": [
+        "Compare the identity stored in the session with the identity accepted by profile routes.",
+        "A profile edit feature is only safe when the server owns the authorization decision."
+      ]
+    },
+    {
+      "id": "bunian-webserver-file-read",
+      "filename": "bunian_04_fileread.exe",
+      "title": "BunianCTF 4th Challenge",
+      "eventId": "bunian-ctf",
+      "event": "Bunian CTF",
+      "category": "Web",
+      "difficulty": "Medium",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Inactive",
+      "thumbnail": "thumbs/bunian-fileread.webp",
+      "thumbnailAlt": "A dark terminal file browser showing purple directory traversal traces and a protected file marker.",
+      "description": "Can you read the target file from the webserver? A server-side file read challenge in the LFI/path traversal family.",
+      "sourcePath": "my-ctf-challenges/bunianCTF/challenge_4-COMPLETE",
+      "topics": ["LFI", "path traversal", "file read"],
+      "connection": {
+        "type": "ssh",
+        "value": "./build-docker.sh",
+        "label": "Local Docker launcher"
+      },
+      "files": [
+        {
+          "label": "README.md",
+          "path": "my-ctf-challenges/bunianCTF/challenge_4-COMPLETE/README.md"
+        },
+        {
+          "label": "new/server.js",
+          "path": "my-ctf-challenges/bunianCTF/challenge_4-COMPLETE/new/server.js"
+        },
+        {
+          "label": "new/Dockerfile",
+          "path": "my-ctf-challenges/bunianCTF/challenge_4-COMPLETE/new/Dockerfile"
+        }
+      ],
+      "links": [
+        {
+          "label": "Video writeup",
+          "href": "https://www.youtube.com/watch?v=-5qVkHPxqOg&t=44s"
+        }
+      ],
+      "hints": [
+        "Trace how user-controlled paths are normalized before the filesystem is touched.",
+        "The obvious process-environment shortcut was intentionally closed in the completed version."
+      ]
+    },
+    {
+      "id": "bunian-sqli",
+      "filename": "bunian_05_sqli.exe",
+      "title": "BunianCTF 5th Challenge",
+      "eventId": "bunian-ctf",
+      "event": "Bunian CTF",
+      "category": "Web",
+      "difficulty": "Easy",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Inactive",
+      "thumbnail": "thumbs/bunian-sqli.webp",
+      "thumbnailAlt": "A purple-on-black SQLite console with a blog table, query fragments, and a highlighted flag table name.",
+      "description": "The target data lives in a SQLite table. Find the SQL injection in the blog-style application and retrieve it.",
+      "sourcePath": "my-ctf-challenges/bunianCTF/challenge_5-COMPLETE",
+      "topics": ["SQL injection", "Flask", "SQLite"],
+      "connection": {
+        "type": "web",
+        "value": "http://localhost:80",
+        "label": "Local web app"
+      },
+      "files": [
+        {
+          "label": "README.md",
+          "path": "my-ctf-challenges/bunianCTF/challenge_5-COMPLETE/README.md"
+        },
+        {
+          "label": "src/docker-compose.yaml",
+          "path": "my-ctf-challenges/bunianCTF/challenge_5-COMPLETE/src/docker-compose.yaml"
+        },
+        {
+          "label": "src/liendans/blog.py",
+          "path": "my-ctf-challenges/bunianCTF/challenge_5-COMPLETE/src/liendans/blog.py"
+        }
+      ],
+      "links": [
+        {
+          "label": "Video writeup",
+          "href": "https://www.youtube.com/watch?v=Wk1dfA_8PwY"
+        }
+      ],
+      "hints": [
+        "Map where query strings are constructed from request values.",
+        "SQLite exposes useful schema metadata when the application lets you ask the right question."
+      ]
+    },
+    {
+      "id": "bunian-boot2root",
+      "filename": "bunian_06_boot2root.exe",
+      "title": "BunianCTF 6th Challenge",
+      "eventId": "bunian-ctf",
+      "event": "Bunian CTF",
+      "category": "Boot2Root",
+      "difficulty": "Hard",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Active",
+      "thumbnail": "thumbs/bunian-boot2root.webp",
+      "thumbnailAlt": "A dark-purple terminal network scan of a virtual machine with user and root privilege markers.",
+      "description": "A boot2root virtual machine where the goal is to find the user flag and then escalate privileges to root.",
+      "sourcePath": "my-ctf-challenges/bunianCTF/challenge_6",
+      "topics": ["Boot2Root", "privilege escalation", "VM"],
+      "connection": null,
+      "files": [
+        {
+          "label": "README.md",
+          "path": "my-ctf-challenges/bunianCTF/challenge_6/README.md"
+        }
+      ],
+      "links": [
+        {
+          "label": "OVA download",
+          "href": "https://drive.google.com/file/d/1sWCreFxU8b0m3W3eXk7DcjoWDSWlN_m3/view?usp=sharing"
+        }
+      ],
+      "hints": [
+        "Start with network discovery from the host-only interface.",
+        "Treat the first shell as a foothold and enumerate local privilege escalation paths."
+      ]
+    },
+    {
+      "id": "clawtheflag-webfinger",
+      "filename": "webfinger.exe",
+      "title": "Webfinger",
+      "eventId": "clawtheflag",
+      "event": "ClawTheFlag",
+      "category": "Web",
+      "difficulty": "Hard",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Inactive",
+      "thumbnail": "thumbs/clawtheflag-webfinger.webp",
+      "thumbnailAlt": "A black-and-purple Moodle-style admin console with WebFinger requests flowing into an internal endpoint.",
+      "description": "A Moodle-inspired web challenge around CVE-2025-26529, WebFinger URL handling, SSRF-style fetch behavior, log poisoning, and privileged endpoint access.",
+      "sourcePath": "my-ctf-challenges/clawtheflag/moodle-cve",
+      "topics": ["CVE-2025-26529", "WebFinger", "SSRF", "stored XSS"],
+      "connection": {
+        "type": "web",
+        "value": "docker compose up",
+        "label": "Local Docker stack"
+      },
+      "files": [
+        {
+          "label": "docs/challenge.md",
+          "path": "my-ctf-challenges/clawtheflag/moodle-cve/docs/challenge.md"
+        },
+        {
+          "label": "challenge/README.md",
+          "path": "my-ctf-challenges/clawtheflag/moodle-cve/challenge/README.md"
+        },
+        {
+          "label": "docker-compose.yml",
+          "path": "my-ctf-challenges/clawtheflag/moodle-cve/docker-compose.yml"
+        }
+      ],
+      "links": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/hxuu/moodle-cve"
+        }
+      ],
+      "hints": [
+        "The attacker-controlled WebFinger URL is more than a profile lookup.",
+        "Admin logs are part of the attack surface, not just observability."
+      ]
+    },
+    {
+      "id": "ingehack-mithridatum",
+      "filename": "mithridatum.exe",
+      "title": "mithridatum",
+      "eventId": "ingehack-2026",
+      "event": "IngeHack 2k26",
+      "category": "Web",
+      "difficulty": "Medium",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Deployed",
+      "thumbnail": "thumbs/ingehack-mithridatum.webp",
+      "thumbnailAlt": "A dark-purple terminal showing GitHub documentation cache headers and a poisoned response marker.",
+      "description": "My friends know how much I like docs. A web challenge about GitHub cache poisoning through a documentation cache layer.",
+      "sourcePath": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum",
+      "topics": ["cache poisoning", "GitHub", "web"],
+      "connection": null,
+      "files": [
+        {
+          "label": "challenge.yaml",
+          "path": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum/challenge.yaml"
+        },
+        {
+          "label": "README.md",
+          "path": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum/README.md"
+        },
+        {
+          "label": "scripts/triage.py",
+          "path": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum/scripts/triage.py"
+        }
+      ],
+      "links": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/Ingeniums/IngeHack-2k26-Challenges-Public"
+        }
+      ],
+      "hints": [
+        "Cache keys and rendered documentation URLs are the interesting boundary.",
+        "The handout URL depends on the team name transformation described in the challenge YAML."
+      ]
+    },
+    {
+      "id": "ingehack-mithridatum-revenge",
+      "filename": "mithridatum_revenge.exe",
+      "title": "mithridatum-revenge",
+      "eventId": "ingehack-2026",
+      "event": "IngeHack 2k26",
+      "category": "Web",
+      "difficulty": "Hard",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Deployed",
+      "thumbnail": "thumbs/ingehack-mithridatum-revenge.webp",
+      "thumbnailAlt": "A black terminal Git log where forged commit authorship is highlighted in dark purple.",
+      "description": "Nothing to be said... A harder follow-up around imposter commits, forged authorship, and poisoning Git history.",
+      "sourcePath": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum-revenge",
+      "topics": ["Git", "imposter commit", "history poisoning"],
+      "connection": null,
+      "files": [
+        {
+          "label": "challenge.yaml",
+          "path": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum-revenge/challenge.yaml"
+        }
+      ],
+      "links": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/Ingeniums/IngeHack-2k26-Challenges-Public"
+        }
+      ],
+      "hints": [
+        "Trust boundaries in Git metadata differ from trust boundaries in signed content.",
+        "Authorship display and commit identity are not always the same thing."
+      ]
+    },
+    {
+      "id": "ingehack-rumpelstiltskin",
+      "filename": "rumpelstiltskin.exe",
+      "title": "rumpelstiltskin",
+      "eventId": "ingehack-2026",
+      "event": "IngeHack 2k26",
+      "category": "Web",
+      "difficulty": "Medium",
+      "points": null,
+      "solves": null,
+      "author": "hxuu",
+      "status": "Deployed",
+      "thumbnail": "thumbs/ingehack-rumpelstiltskin.webp",
+      "thumbnailAlt": "A purple CRT browser frame showing window.open, an OAuth page, and window.name persistence across tabs.",
+      "description": "When the first Child is born, the imp returns. A browser challenge about frame hijacking, window.open, shared browser contexts, and window.name persistence.",
+      "sourcePath": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/rumpelstiltskin",
+      "topics": ["window.name", "OAuth", "browser exploitation"],
+      "connection": {
+        "type": "web",
+        "value": "http://rumpelstiltskin-app.ctf.ingeniums.club",
+        "label": "Original app endpoint"
+      },
+      "files": [
+        {
+          "label": "challenge.yaml",
+          "path": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/rumpelstiltskin/challenge.yaml"
+        },
+        {
+          "label": "handout/server.js",
+          "path": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/rumpelstiltskin/handout/server.js"
+        },
+        {
+          "label": "handout/bot.js",
+          "path": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/rumpelstiltskin/handout/bot.js"
+        }
+      ],
+      "links": [
+        {
+          "label": "Video writeup",
+          "href": "https://www.youtube.com/watch?v=4RRS_EJMUjk"
+        },
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/Ingeniums/IngeHack-2k26-Challenges-Public"
+        }
+      ],
+      "hints": [
+        "A named browser window can keep state across navigations.",
+        "Watch which context the bot trusts after child windows are opened."
+      ]
+    }
+  ]
+}

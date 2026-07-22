@@ -1,0 +1,102 @@
+@font-face {
+    font-family: "IBM VGA";
+    src: url("fonts/Web437_IBM_VGA_8x16.woff") format("woff");
+    font-display: swap;
+}
+
+:root {
+    /* --background: oklch(0.1323 0.0255 200.34); */
+    --background: oklch(0.15 0.02 310);
+    --foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.2665 0.1396 303.34);
+    --muted-foreground: oklch(0.708 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --ring: oklch(0.556 0 0);
+
+    --bg: var(--background);
+    --panel: oklch(0.18 0.035 310);
+    --panel2: oklch(0.215 0.055 310);
+    --panel3: oklch(0.12 0.025 310);
+    --text: var(--foreground);
+    --muted-text: var(--muted-foreground);
+    --accent: var(--muted);
+    --accent-hover: oklch(0.34 0.14 303.34);
+    --accent-text: var(--primary);
+    --border-strong: oklch(0.45 0.06 310 / 62%);
+    --shadow: 0 0 0 2px black, 0 0 44px oklch(0 0 0 / 58%);
+}
+
+[data-theme='dark'] {
+    /* --background: oklch(0.1323 0.0255 200.34); */
+    --background: oklch(0.15 0.02 310);
+    --foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.2665 0.1396 303.34);
+    --muted-foreground: oklch(0.708 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --ring: oklch(0.556 0 0);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    color: var(--text);
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM VGA", "Courier New", monospace;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        oklch(1 0 0 / 3%) 0,
+        oklch(1 0 0 / 3%) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+    opacity: 0.14;
+}
+
+::selection {
+    background: var(--muted);
+    color: var(--foreground);
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

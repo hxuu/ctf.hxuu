@@ -1,0 +1,64 @@
+name: Publish static site
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stage public static files
+        run: |
+          mkdir -p _site
+          cp -R \
+            about.html \
+            browse.css \
+            browse.html \
+            browse.js \
+            challenge.css \
+            challenge.html \
+            challenge.js \
+            challenges.json \
+            fonts \
+            index.html \
+            index.js \
+            re4-darker-720.webm \
+            theme.css \
+            thumbs \
+            _site/
+          touch _site/.nojekyll
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

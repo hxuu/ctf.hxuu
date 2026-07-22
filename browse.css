@@ -1,0 +1,443 @@
+@font-face {
+    font-family: "IBM VGA";
+    src: url("fonts/Web437_IBM_VGA_8x16.woff") format("woff");
+}
+
+:root {
+    --bg: #050505;
+    --panel: #0d0d0d;
+    --border: #444444;
+    --border-light: #777777;
+
+    --text: #e0e0e0;
+    --muted: #a0a0a0;
+
+    /* Updated Yellow Palette to match Landing Page */
+    --amber: #d6b04a;             /* Main accent color */
+    --amber-light: #ffd26b;       /* Bright highlight (matches landing prompt & cursor) */
+    --amber-dim: #1f1a0b;         /* Dark amber background tint for hover states */
+    --amber-border: #8a6b14;      /* Terminal button border tone */
+    --amber-border-hover: #c79a2d;/* Terminal button hover border tone */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM VGA", monospace;
+    overflow: hidden;
+    user-select: none;
+}
+
+/****************************************************/
+/* TOP BAR & BORDERS                                */
+/****************************************************/
+
+.topbar {
+    display: grid;
+    grid-template-columns: 240px 1fr auto;
+    align-items: center;
+    padding: 12px 20px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    margin: 8px 8px 0 8px;
+}
+
+.logo a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    color: var(--amber);
+}
+
+.logo a:hover {
+    color: var(--amber);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    background: #141414;
+    transition: all 0.15s;
+}
+
+.navbar a:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+}
+
+/****************************************************/
+/* SEARCH WITH CTRL+K BADGE                         */
+/****************************************************/
+
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0 20px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 90px 10px 38px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: var(--amber);
+}
+
+.search-badge {
+    position: absolute;
+    right: 12px;
+    display: flex;
+    gap: 4px;
+    pointer-events: none;
+}
+
+kbd {
+    background: #1a1a1a;
+    border: 1px solid var(--border-light);
+    color: var(--amber);
+    font-family: inherit;
+    font-size: 0.75rem;
+    padding: 2px 5px;
+    border-radius: 2px;
+}
+
+/****************************************************/
+/* MAIN LAYOUT GRID                                 */
+/****************************************************/
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: calc(100vh - 76px);
+    padding: 8px;
+    gap: 8px;
+}
+
+/****************************************************/
+/* SIDEBAR & FRAMED SECTIONS                         */
+/****************************************************/
+
+.sidebar {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-box {
+    border: 2px solid var(--border);
+    background: var(--bg);
+}
+
+.section-header {
+    background: #1c1c1c;
+    color: var(--amber);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-body {
+    padding: 12px 14px;
+}
+
+.sidebar label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    cursor: pointer;
+    color: #cfcfcf;
+    font-size: 0.9rem;
+}
+
+.sidebar label:hover {
+    color: var(--amber-light);
+}
+
+.sidebar input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-light);
+    background: #111;
+    cursor: pointer;
+}
+
+.sidebar input:checked {
+    background: var(--amber);
+    border-color: var(--amber-light);
+}
+
+/****************************************************/
+/* CHALLENGE GRID & RETRO CARDS                      */
+/****************************************************/
+
+.challenge-list {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    overflow-y: auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.challenge-window {
+    border: 2px solid var(--border);
+    background: #080808;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.challenge-window:hover {
+    border-color: var(--amber);
+    transform: translateY(-2px);
+}
+
+.window-titlebar {
+    height: 38px;
+    background: #1e1e1e;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    border-bottom: 2px solid var(--border);
+    font-weight: bold;
+    transition: background 0.15s, color 0.15s;
+}
+
+.window-title {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+}
+
+.window-icon {
+    color: var(--amber);
+}
+
+.window-close {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #000;
+    background: var(--amber);
+    color: #000;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.window-close:hover {
+    background: #ffffff;
+}
+
+/****************************************************/
+/* CARD BODY & FOOTER                               */
+/****************************************************/
+
+.window-body {
+    display: flex;
+    gap: 18px;
+    padding: 18px;
+    align-items: flex-start;
+}
+
+.thumbnail {
+    width: 110px;
+    height: 95px;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    filter: grayscale(0.8);
+    flex-shrink: 0;
+    transition: filter 0.15s, border-color 0.15s;
+}
+
+.challenge-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.challenge-info h2 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.challenge-meta-line {
+    font-size: 0.85rem;
+    color: var(--amber);
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.challenge-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.window-footer {
+    border-top: 2px solid var(--border);
+    background: #0d0d0d;
+    padding: 10px 18px;
+}
+
+.run-command {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--amber);
+    font-size: 0.95rem;
+}
+
+.run-command .prompt {
+    color: var(--amber-light);
+    font-weight: bold;
+}
+
+.run-command:hover {
+    color: var(--amber-light);
+    text-decoration: underline;
+}
+
+/****************************************************/
+/* HOVER STATES & UTILITIES                         */
+/****************************************************/
+
+.challenge-window:hover .window-titlebar {
+    background: var(--amber);
+    color: #000;
+    border-bottom-color: #000;
+}
+
+.challenge-window:hover .window-titlebar .window-icon {
+    color: #000;
+}
+
+.challenge-window:hover .thumbnail {
+    filter: grayscale(0);
+    border-color: var(--amber);
+}
+
+.challenge-window:hover .challenge-info h2 {
+    color: var(--amber-light);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border: 1px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--amber);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+/* Hidden Utility Class */
+.hidden {
+    display: none !important;
+}
+
+/* Darkened CRT Overlay Backdrop */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+/* Modal Box Centering & Constraints */
+.modal-window {
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+}

@@ -1,0 +1,412 @@
+@font-face {
+    font-family: "ibm vga";
+    src: url("fonts/web437_ibm_vga_8x16.woff") format("woff");
+}
+
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@5.2.8/index.css");
+
+:root {
+    --bg: #080808;
+    --panel: #101010;
+    --panel2: #151515;
+    --text: #efefef;
+    --muted: #a5a5a5;
+    --border: #343434;
+    --amber: #d6b04a;
+    --amber-light: #ffd36b;
+}
+
+/****************************************************/
+/* MODAL BACKDROP OVERLAY                           */
+/****************************************************/
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-backdrop.hidden {
+    display: none !important;
+}
+
+.modal-wrapper {
+    width: min(1100px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    z-index: 1001;
+}
+
+/****************************************************/
+/* WINDOW CONTAINER                                 */
+/****************************************************/
+
+.modal-wrapper .window {
+    width: 100%;
+    border: 2px solid #565656;
+    background: var(--panel);
+    box-shadow:
+        0 0 0 2px black,
+        0 0 40px rgba(0, 0, 0, 0.85);
+    transition: border-color 0.2s ease;
+}
+
+.modal-wrapper .window:hover {
+    border-color: var(--amber);
+}
+
+/****************************************************/
+/* TITLEBAR                                         */
+/****************************************************/
+
+.window-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    height: 42px;
+    background: var(--amber);
+    color: black;
+    border-bottom: 2px solid black;
+    font-family: "ibm vga", monospace;
+}
+
+.window-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.window-icon {
+    font-size: 0.9rem;
+}
+
+.window-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.window-buttons button {
+    width: 28px;
+    height: 24px;
+    border: 2px solid black;
+    background: #f0d17c;
+    color: black;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+}
+
+.window-buttons button:hover {
+    background: white;
+}
+
+/****************************************************/
+/* BODY                                             */
+/****************************************************/
+
+.window-body {
+    padding: 30px;
+    font-family: "ibm vga", monospace;
+    color: var(--text);
+}
+
+/****************************************************/
+/* OVERVIEW & METADATA                              */
+/****************************************************/
+
+.overview {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.thumbnail {
+    width: 320px;
+    height: 200px;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    filter: grayscale(1);
+    transition: filter 0.2s ease;
+}
+
+.thumbnail:hover {
+    filter: grayscale(0.25);
+}
+
+.metadata {
+    flex: 1;
+}
+
+.metadata h1 {
+    font-family: "cmu serif", serif;
+    font-weight: normal;
+    font-size: 2.8rem;
+    margin-bottom: 18px;
+    color: var(--text);
+}
+
+.metadata table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.metadata td {
+    padding: 6px 24px 6px 0;
+    font-size: 0.95rem;
+}
+
+.metadata td:first-child {
+    width: 140px;
+    color: var(--amber);
+}
+
+/****************************************************/
+/* STATS GRID                                       */
+/****************************************************/
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stats div {
+    background: var(--panel2);
+    border: 2px solid #303030;
+    padding: 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.stats strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--amber);
+    margin-bottom: 4px;
+}
+
+/****************************************************/
+/* DIVIDERS & PANELS                                */
+/****************************************************/
+
+.divider {
+    border: 0;
+    border-top: 1px dashed var(--border);
+    margin: 20px 0;
+}
+
+.panel {
+    margin-top: 20px;
+    border: 2px solid var(--border);
+    background: #0d0d0d;
+}
+
+.panel-title {
+    background: #171717;
+    color: var(--amber);
+    padding: 10px 16px;
+    border-bottom: 2px solid var(--border);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.panel-content {
+    padding: 18px;
+    line-height: 1.7;
+    color: #d4d4d4;
+}
+
+/****************************************************/
+/* ATTACHMENTS / FILE LIST                          */
+/****************************************************/
+
+.file-list,
+#downloads {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.file-list li,
+#downloads li {
+    margin: 8px 0;
+}
+
+.file-list a,
+#downloads a {
+    color: var(--amber);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.15s ease;
+}
+
+.file-list a:hover,
+#downloads a:hover {
+    color: var(--amber-light);
+}
+
+/****************************************************/
+/* CONNECTION BOX                                   */
+/****************************************************/
+
+.connection-box {
+    background: black;
+    border: 1px solid #3c3c3c;
+    padding: 12px 16px;
+    color: var(--amber);
+}
+
+.connection-box code {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/****************************************************/
+/* HINTS                                            */
+/****************************************************/
+
+details {
+    border: 1px solid #303030;
+    margin-bottom: 12px;
+    background: #111;
+}
+
+details summary {
+    padding: 10px 14px;
+    cursor: pointer;
+    color: var(--amber);
+    font-weight: bold;
+}
+
+details p {
+    padding: 10px 14px;
+    color: var(--text);
+    margin: 0;
+}
+
+/****************************************************/
+/* FLAG SUBMISSION ROW                              */
+/****************************************************/
+
+.submit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.submit-row .prompt {
+    color: var(--amber);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.submit-row input {
+    flex: 1;
+    padding: 12px 14px;
+    background: black;
+    border: 2px solid #3c3c3c;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.submit-row input:focus {
+    border-color: var(--amber);
+}
+
+.submit-row button {
+    padding: 12px 24px;
+    border: 2px solid #6a5317;
+    background: #16120a;
+    color: var(--amber);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    transition: all 0.15s ease;
+}
+
+.submit-row button:hover {
+    background: #241c0d;
+    border-color: var(--amber-light);
+    color: var(--amber-light);
+}
+
+/****************************************************/
+/* SELECTION & SCROLLBAR                            */
+/****************************************************/
+
+::selection {
+    background: var(--amber);
+    color: black;
+}
+
+.modal-wrapper::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-wrapper::-webkit-scrollbar-track {
+    background: #111;
+}
+
+.modal-wrapper::-webkit-scrollbar-thumb {
+    background: #333;
+}
+
+.modal-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--amber);
+}
+
+/****************************************************/
+/* RESPONSIVE DESIGN                                */
+/****************************************************/
+
+@media (max-width: 850px) {
+    .overview {
+        flex-direction: column;
+    }
+
+    .thumbnail {
+        width: 100%;
+        height: auto;
+    }
+
+    .metadata h1 {
+        font-size: 2.2rem;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .submit-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .submit-row .prompt {
+        display: none;
+    }
+}

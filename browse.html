@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HxuuVault • Browse Challenges</title>
+    <link rel="stylesheet" href="browse.css">
+    <style>
+        /* Scoped Retro CRT Styles for Challenge Modal Only */
+        @font-face {
+            font-family: "ibm vga";
+            src: url("fonts/web437_ibm_vga_8x16.woff") format("woff");
+        }
+
+        @import url("https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@5.2.8/index.css");
+
+        #challenge-modal {
+            --bg: #080808;
+            --panel: #101010;
+            --panel2: #151515;
+            --text: #efefef;
+            --muted: #a5a5a5;
+            --border: #343434;
+            --amber: #d6b04a;
+            --amber-light: #ffd36b;
+            font-family: "ibm vga", monospace;
+            color: var(--text);
+            box-sizing: border-box;
+        }
+
+        #challenge-modal *,
+        #challenge-modal *::before,
+        #challenge-modal *::after {
+            box-sizing: border-box;
+        }
+
+        /* Modal Overlay Backdrop */
+        #challenge-modal.modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #challenge-modal.hidden {
+            display: none !important;
+        }
+
+        /* Modal CRT Scanlines Effect */
+        #challenge-modal.modal-overlay::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(to bottom,
+                    rgba(255, 255, 255, .025),
+                    rgba(255, 255, 255, .025) 1px,
+                    transparent 2px,
+                    transparent 4px);
+            opacity: .18;
+            z-index: 999;
+        }
+
+        #challenge-modal.modal-overlay::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .03;
+            background: white;
+            z-index: 998;
+        }
+
+        /* Main Window Container */
+        #challenge-modal .window {
+            width: min(900px, 92vw);
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #565656;
+            background: var(--panel);
+            box-shadow: 0 0 0 2px black, 0 0 40px rgba(0, 0, 0, .55);
+            transition: .2s;
+            z-index: 1001;
+        }
+
+        #challenge-modal .window:hover {
+            border-color: var(--amber);
+        }
+
+        /* Titlebar */
+        #challenge-modal .window-titlebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+            height: 42px;
+            min-height: 42px;
+            background: var(--amber);
+            color: black;
+            border-bottom: 2px solid black;
+        }
+
+        #challenge-modal .window-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        #challenge-modal .window-buttons button,
+        #challenge-modal #modal-close-btn {
+            width: 28px;
+            height: 24px;
+            border: 2px solid black;
+            background: #f0d17c;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: .15s;
+        }
+
+        #challenge-modal .window-buttons button:hover,
+        #challenge-modal #modal-close-btn:hover {
+            background: white;
+        }
+
+        /* Vertical Scrollable Body Container */
+        #challenge-modal .window-body {
+            padding: 24px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Top Overview Section (Thumbnail + Meta) */
+        #challenge-modal .overview {
+            display: flex;
+            flex-direction: row;
+            gap: 24px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        #challenge-modal .thumbnail {
+            width: 320px;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            filter: grayscale(1);
+            transition: .2s;
+            flex-shrink: 0;
+        }
+
+        #challenge-modal .thumbnail:hover {
+            filter: grayscale(.25);
+        }
+
+        #challenge-modal .metadata {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        #challenge-modal .metadata h1 {
+            font-family: "cmu serif", serif;
+            font-weight: normal;
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            color: var(--text);
+            word-break: break-word;
+        }
+
+        #challenge-modal .metadata table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        #challenge-modal .metadata td {
+            padding: 6px 16px 6px 0;
+            color: var(--text);
+        }
+
+        #challenge-modal .metadata td:first-child {
+            width: 130px;
+            color: var(--amber);
+        }
+
+        /* Full-width Stacked Panels */
+        #challenge-modal .panel {
+            width: 100%;
+            border: 2px solid var(--border);
+            background: #0d0d0d;
+        }
+
+        #challenge-modal .panel-title {
+            background: #171717;
+            color: var(--amber);
+            padding: 10px 14px;
+            border-bottom: 2px solid var(--border);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        #challenge-modal .panel-content {
+            padding: 16px;
+            line-height: 1.6;
+            color: #d4d4d4;
+            word-break: break-word;
+        }
+
+        /* Downloads List */
+        #challenge-modal #modal-downloads {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        #challenge-modal #modal-downloads li {
+            margin: 8px 0;
+        }
+
+        #challenge-modal #modal-downloads a {
+            color: var(--amber);
+            text-decoration: none;
+        }
+
+        #challenge-modal #modal-downloads a:hover {
+            color: var(--amber-light);
+        }
+
+        /* Hints Collapsible */
+        #challenge-modal details {
+            border: 1px solid #303030;
+            margin-bottom: 10px;
+            background: #111;
+        }
+
+        #challenge-modal details:last-child {
+            margin-bottom: 0;
+        }
+
+        #challenge-modal summary {
+            padding: 10px;
+            cursor: pointer;
+            color: var(--amber);
+        }
+
+        #challenge-modal details p {
+            padding: 8px 10px 10px 10px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Submit Row Input + Button */
+        #challenge-modal .submit-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #challenge-modal .submit-row input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            background: black;
+            border: 2px solid #3c3c3c;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        #challenge-modal .submit-row input:focus {
+            border-color: var(--amber);
+        }
+
+        #challenge-modal .submit-row button {
+            padding: 12px 24px;
+            border: 2px solid #6a5317;
+            background: #16120a;
+            color: var(--amber);
+            cursor: pointer;
+            font-family: inherit;
+            transition: .15s;
+        }
+
+        #challenge-modal .submit-row button:hover {
+            background: #241c0d;
+            border-color: var(--amber-light);
+            color: var(--amber-light);
+        }
+
+        #challenge-modal ::selection {
+            background: var(--amber);
+            color: black;
+        }
+
+        /* Responsive adjustment for small viewports */
+        @media (max-width: 650px) {
+            #challenge-modal .overview {
+                flex-direction: column;
+            }
+
+            #challenge-modal .thumbnail {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="logo">
+            <a href="index.html">
+                <span class="logo-icon">■</span> HxuuVault
+            </a>
+        </div>
+
+        <div class="search-container">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="challenge-search" type="text" placeholder="Search challenges...">
+            <div class="search-badge"><kbd>Ctrl</kbd> <kbd>K</kbd></div>
+        </div>
+
+        <nav class="navbar">
+            <a href="about.html">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                About
+            </a>
+        </nav>
+    </header>
+
+    <main class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <section class="sidebar-box">
+                <div class="section-header">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>Categories</span>
+                </div>
+                <div class="section-body">
+                    <label><input type="checkbox"> Web</label>
+                    <label><input type="checkbox"> Crypto</label>
+                    <label><input type="checkbox"> Reverse</label>
+                    <label><input type="checkbox"> Pwn</label>
+                    <label><input type="checkbox"> Misc</label>
+                </div>
+            </section>
+
+            <section class="sidebar-box">
+                <div class="section-header">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span>Difficulty</span>
+                </div>
+                <div class="section-body">
+                    <label><input type="checkbox"> Easy</label>
+                    <label><input type="checkbox"> Medium</label>
+                    <label><input type="checkbox"> Hard</label>
+                </div>
+            </section>
+
+            <section class="sidebar-box">
+                <div class="section-header">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <span>Status</span>
+                </div>
+                <div class="section-body">
+                    <label><input type="checkbox"> Solved</label>
+                    <label><input type="checkbox"> Unsolved</label>
+                </div>
+            </section>
+
+        </aside>
+
+        <!-- Challenge Grid Area -->
+        <section class="challenge-list">
+
+            <!-- Card 1 -->
+            <article class="challenge-window">
+                <div class="window-titlebar">
+                    <div class="window-title">
+                        <span class="window-icon">■</span> oauth.exe
+                    </div>
+                    <button type="button" class="window-close">×</button>
+                </div>
+
+                <div class="window-body">
+                    <img src="thumbs/oauth.webp" class="thumbnail" alt="OAuth">
+                    <div class="challenge-info">
+                        <h2>OAuth Account Takeover</h2>
+                        <div class="challenge-meta-line">
+                            <span>WEB</span> • <span>HARD</span> • <span>500 PTS</span> • <span>12 SOLVES</span>
+                        </div>
+                        <p class="challenge-desc">Exploit OAuth redirect handling to hijack user accounts...</p>
+                    </div>
+                </div>
+
+                <div class="window-footer">
+                    <a href="#" data-id="oauth" class="run-command challenge-card">
+                        <span class="prompt">&gt;</span> open oauth.exe
+                    </a>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="challenge-window">
+                <div class="window-titlebar">
+                    <div class="window-title">
+                        <span class="window-icon">■</span> oauth.exe
+                    </div>
+                    <button type="button" class="window-close">×</button>
+                </div>
+
+                <div class="window-body">
+                    <img src="thumbs/oauth.webp" class="thumbnail" alt="OAuth">
+                    <div class="challenge-info">
+                        <h2>OAuth Account Takeover</h2>
+                        <div class="challenge-meta-line">
+                            <span>WEB</span> • <span>HARD</span> • <span>500 PTS</span> • <span>12 SOLVES</span>
+                        </div>
+                        <p class="challenge-desc">Exploit OAuth redirect handling to hijack user accounts...</p>
+                    </div>
+                </div>
+
+                <div class="window-footer">
+                    <a href="#" data-id="oauth" class="run-command challenge-card">
+                        <span class="prompt">&gt;</span> open oauth.exe
+                    </a>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Challenge Modal Overlay -->
+    <div id="challenge-modal" class="modal-overlay hidden">
+        <article class="window modal-window">
+
+            <!-- Titlebar -->
+            <div class="window-titlebar">
+                <div class="window-title">
+                    <span class="window-icon">■</span>
+                    <span id="modal-window-name">C:\> RUN CHALLENGE.EXE</span>
+                </div>
+                <div class="window-buttons">
+                    <button type="button" id="modal-close-btn">×</button>
+                </div>
+            </div>
+
+            <!-- Window Content -->
+            <div class="window-body">
+
+                <!-- Overview Section -->
+                <div class="overview">
+                    <img id="modal-thumbnail" src="thumbs/oauth.webp" class="thumbnail" alt="Thumbnail">
+                    <div class="metadata">
+                        <h1 id="modal-title">Challenge Title</h1>
+                        <table>
+                            <tr>
+                                <td>Category</td>
+                                <td id="modal-category">WEB</td>
+                            </tr>
+                            <tr>
+                                <td>Difficulty</td>
+                                <td id="modal-difficulty">HARD</td>
+                            </tr>
+                            <tr>
+                                <td>Points</td>
+                                <td id="modal-points">500 PTS</td>
+                            </tr>
+                            <tr>
+                                <td>Solves</td>
+                                <td id="modal-solves">12 SOLVES</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <section class="panel">
+                    <div class="panel-title">[ DESCRIPTION ]</div>
+                    <div id="modal-description" class="panel-content"></div>
+                </section>
+
+                <!-- Attachments -->
+                <section class="panel">
+                    <div class="panel-title">[ ATTACHMENTS ]</div>
+                    <div class="panel-content">
+                        <ul id="modal-downloads"></ul>
+                    </div>
+                </section>
+
+                <!-- Submit Flag -->
+                <section class="panel">
+                    <div class="panel-title">[ SUBMIT FLAG ]</div>
+                    <div class="panel-content">
+                        <div class="submit-row">
+                            <input id="modal-flag" type="text" placeholder="hxuu{...}" autocomplete="off"
+                                spellcheck="false">
+                            <button type="button" id="modal-submit-btn">SUBMIT</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </article>
+    </div>
+
+    <!-- Script Section -->
+    <script>
+        // Data object containing challenge details
+        const CHALLENGES = {
+            "oauth": {
+                filename: "oauth.exe",
+                title: "OAuth Account Takeover",
+                category: "Web",
+                difficulty: "Hard",
+                points: 500,
+                solves: 12,
+                thumbnail: "thumbs/oauth.webp",
+                description: "Exploit OAuth redirect handling to hijack user accounts by manipulating parameter state validation...",
+                files: ["oauth_src.zip"],
+                hints: ["Check how redirect_uri is validated.", "Look for state parameter bypasses."]
+            }
+        };
+
+        // Ctrl+K / Cmd+K Search Hotkey Listener
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                const searchInput = document.getElementById('challenge-search');
+                if (searchInput) searchInput.focus();
+            }
+        });
+
+        // Event listener using delegation for clicking challenge triggers
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Event delegation: catch clicks on any .challenge-card
+            document.addEventListener("click", (e) => {
+                const card = e.target.closest(".challenge-card");
+                if (card) {
+                    e.preventDefault();
+                    const challengeId = card.getAttribute("data-id");
+                    if (challengeId && CHALLENGES[challengeId]) {
+                        openChallengeModal(challengeId);
+                    }
+                }
+            });
+
+            // Close button handler
+            const closeBtn = document.getElementById("modal-close-btn");
+            if (closeBtn) {
+                closeBtn.addEventListener("click", closeChallengeModal);
+            }
+
+            // Close on overlay backdrop click
+            const modalOverlay = document.getElementById("challenge-modal");
+            if (modalOverlay) {
+                modalOverlay.addEventListener("click", (e) => {
+                    if (e.target === modalOverlay) {
+                        closeChallengeModal();
+                    }
+                });
+            }
+
+            // Close modal on ESC key
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeChallengeModal();
+                }
+            });
+        });
+
+        /**
+         * Populates modal fields with data and reveals the overlay
+         */
+        function openChallengeModal(id) {
+            const challenge = CHALLENGES[id];
+            if (!challenge) return;
+
+            const setText = (elemId, text) => {
+                const el = document.getElementById(elemId);
+                if (el) el.textContent = text;
+            };
+
+            setText("modal-window-name", `C:\\> RUN ${challenge.filename.toUpperCase()}`);
+            setText("modal-title", challenge.title);
+            setText("modal-category", challenge.category.toUpperCase());
+            setText("modal-difficulty", challenge.difficulty.toUpperCase());
+            setText("modal-points", `${challenge.points} PTS`);
+            setText("modal-solves", `${challenge.solves} SOLVES`);
+            setText("modal-description", challenge.description);
+
+            const thumb = document.getElementById("modal-thumbnail");
+            if (thumb && challenge.thumbnail) {
+                thumb.src = challenge.thumbnail;
+            }
+
+            // Populate Downloads
+            const downloadsList = document.getElementById("modal-downloads");
+            if (downloadsList) {
+                downloadsList.innerHTML = "";
+                (challenge.files || []).forEach(file => {
+                    const li = document.createElement("li");
+                    const a = document.createElement("a");
+                    const icon = file.endsWith(".tar.gz") || file.endsWith(".zip") ? "💾 " : "📄 ";
+                    a.href = "#";
+                    a.textContent = `${icon} ${file}`;
+                    a.setAttribute("download", "");
+                    li.appendChild(a);
+                    downloadsList.appendChild(li);
+                });
+            }
+
+            // Populate Hints
+            const hintsContainer = document.getElementById("modal-hints");
+            if (hintsContainer) {
+                hintsContainer.innerHTML = "";
+                (challenge.hints || []).forEach((hint, index) => {
+                    const details = document.createElement("details");
+                    const summary = document.createElement("summary");
+                    summary.textContent = `Hint #${index + 1}`;
+                    details.appendChild(summary);
+
+                    const p = document.createElement("p");
+                    p.textContent = hint;
+                    details.appendChild(p);
+
+                    hintsContainer.appendChild(details);
+                });
+            }
+
+            // Reset Flag Input
+            const flagInput = document.getElementById("modal-flag");
+            if (flagInput) flagInput.value = "";
+
+            // Reveal Overlay
+            const modal = document.getElementById("challenge-modal");
+            if (modal) {
+                modal.classList.remove("hidden");
+            }
+        }
+
+        /**
+         * Hides the modal overlay
+         */
+        function closeChallengeModal() {
+            const modal = document.getElementById("challenge-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HxuuVault</title>
+
+    <!-- Serif -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cmu-serif@5.2.8/index.css">
+
+    <style>
+        /* Selection styles */
+        ::selection {
+            background: #D6B04A;
+            color: #111;
+        }
+
+        ::-moz-selection {
+            background: #D6B04A;
+            color: #111;
+        }
+
+        @font-face {
+            font-family: "IBM VGA";
+            src: url("fonts/Web437_IBM_VGA_8x16.woff") format("woff2");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: black;
+        }
+
+        .hero {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(.9) brightness(.7) contrast(.9);
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right,
+                    rgba(0, 0, 0, .82) 0%,
+                    rgba(0, 0, 0, .55) 35%,
+                    rgba(0, 0, 0, .15) 65%,
+                    transparent 100%);
+        }
+
+        /* Top Navbar */
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 4rem;
+            z-index: 100;
+        }
+
+        /* Brand / Logo in Top Bar */
+        .logo {
+            text-decoration: none;
+            font-family: "CMU Serif", serif;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, .9);
+            letter-spacing: .05em;
+            transition: color .2s ease;
+        }
+
+        .logo:hover {
+            color: #d6b04a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-family: "IBM VGA", monospace;
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, .75);
+            transition: color .2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d6b04a;
+        }
+
+        /* Hero Content Container */
+        .content {
+            position: absolute;
+            right: 8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 750px;
+            color: white;
+            z-index: 10;
+        }
+
+        /* Main Value Proposition Heading */
+        h1 {
+            font-family: "CMU Serif", serif;
+            font-size: 4.5rem; /* ~72px display size */
+            line-height: 1.05;  /* ~105% line-height */
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        /* Sub-description */
+        p {
+            font-family: "IBM VGA", monospace;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, .85);
+        }
+
+        /* Interactive Call-to-Action Terminal Button */
+        .terminal-btn {
+            margin-top: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .75rem;
+            padding: 1.15rem 1.8rem;
+            background: rgba(18, 18, 18, .95);
+            border: 1px solid #8a6b14;
+            color: #d6b04a;
+            font-family: "IBM VGA", monospace;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: background .2s, border-color .2s, color .2s, transform .15s;
+        }
+
+        .terminal-btn:hover {
+            background: #1f1a0b;
+            border-color: #c79a2d;
+            color: #ffd26b;
+            transform: translateY(-1px);
+        }
+
+        .prompt {
+            color: #ffd26b;
+        }
+
+        .cursor {
+            width: .6ch;
+            height: 1.1em;
+            background: #ffd26b;
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            font-family: "IBM VGA", monospace;
+            font-size: .95rem;
+            color: rgba(255, 255, 255, .45);
+            letter-spacing: .04em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">HxuuVault</a>
+
+        <div class="nav-links">
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <video autoplay muted loop playsinline preload="auto" class="hero-video">
+            <source src="re4-darker.webm" type="video/webm">
+        </video>
+
+        <div class="overlay"></div>
+
+        <div class="content">
+
+            <h1>Master Web Security<br>Through Hands-On CTFs</h1>
+
+            <p>
+                Solve realistic vulnerabilities, level up your exploit skills, and master security techniques step-by-step.
+            </p>
+
+            <button class="terminal-btn">
+                <span class="prompt">$</span>
+                <span class="text">browse_challenges</span>
+                <span class="cursor"></span>
+            </button>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        Made with ❤ for the CTF community.
+    </footer>
+
+</body>
+
+</html>

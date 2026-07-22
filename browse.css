@@ -77,7 +77,7 @@ body {
 
 .search-container input:focus {
     border-color: var(--muted);
-    box-shadow: 0 0 0 2px oklch(0.2665 0.1396 303.34 / 32%);
+    box-shadow: 0 0 0 2px oklch(0.34 0.10 303 / 32%);
 }
 
 .search-badge {
@@ -303,7 +303,7 @@ kbd {
     align-items: center;
     min-height: 22px;
     padding: 2px 7px;
-    background: oklch(0.2665 0.1396 303.34 / 42%);
+    background: oklch(0.34 0.10 303 / 35%);
     border: 1px solid var(--border-strong);
     color: var(--text);
 }

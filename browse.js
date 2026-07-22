@@ -127,22 +127,6 @@ function renderCards() {
     }).join("");
 }
 
-function renderFileList(container, files) {
-    if (!files || files.length === 0) {
-        container.innerHTML = `<li><span>No source files archived.</span></li>`;
-        return;
-    }
-
-    container.innerHTML = files.map((file) => {
-        const label = escapeHTML(file.label);
-        const path = file.path ? `<span class="file-path">${escapeHTML(file.path)}</span>` : "";
-        if (file.href) {
-            return `<li><a href="${escapeHTML(file.href)}" target="_blank" rel="noopener">${label}</a>${path}</li>`;
-        }
-        return `<li><span>${label}</span>${path}</li>`;
-    }).join("");
-}
-
 function renderLinks(container, panel, links) {
     if (!links || links.length === 0) {
         panel.hidden = true;
@@ -187,25 +171,15 @@ function openChallengeModal(id) {
     setText("modal-points", formatPoints(challenge.points));
     setText("modal-solves", formatSolves(challenge.solves));
     setText("modal-author", challenge.author);
-    setText("modal-description", challenge.description);
+    const descEl = document.getElementById("modal-description");
+    descEl.innerHTML = challenge.description.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
     const thumb = document.getElementById("modal-thumbnail");
     thumb.src = challenge.thumbnail;
     thumb.alt = challenge.thumbnailAlt;
 
-    renderFileList(document.getElementById("modal-downloads"), challenge.files);
     renderLinks(document.getElementById("modal-links"), document.getElementById("modal-links-panel"), challenge.links);
     renderHints(document.getElementById("modal-hints"), challenge.hints);
-
-    const connectionPanel = document.getElementById("modal-connection-panel");
-    const connection = document.getElementById("modal-connection");
-    if (challenge.connection && challenge.connection.value) {
-        connectionPanel.hidden = false;
-        connection.textContent = `${challenge.connection.label}: ${challenge.connection.value}`;
-    } else {
-        connectionPanel.hidden = true;
-        connection.textContent = "";
-    }
 
     document.getElementById("modal-full-link").href = `challenge.html?id=${encodeURIComponent(challenge.id)}`;
     els.modal.classList.remove("hidden");

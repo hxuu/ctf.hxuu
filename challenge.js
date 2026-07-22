@@ -12,32 +12,6 @@ function formatSolves(solves) {
     return solves == null ? "N/A" : `${solves} SOLVES`;
 }
 
-function renderFiles(files) {
-    const downloads = $("downloads");
-
-    if (!files || files.length === 0) {
-        downloads.innerHTML = `<li><span>No source files archived.</span></li>`;
-        return;
-    }
-
-    downloads.innerHTML = "";
-    files.forEach((file) => {
-        const li = document.createElement("li");
-        const label = document.createElement("span");
-        label.textContent = file.label;
-        li.appendChild(label);
-
-        if (file.path) {
-            const path = document.createElement("span");
-            path.className = "file-path";
-            path.textContent = file.path;
-            li.appendChild(path);
-        }
-
-        downloads.appendChild(li);
-    });
-}
-
 function renderLinks(links) {
     const panel = $("links-panel");
     const list = $("links");
@@ -104,20 +78,6 @@ function renderTopics(topics) {
     });
 }
 
-function renderConnection(connection) {
-    const panel = $("connection-panel");
-    const code = $("connection");
-
-    if (!connection || !connection.value) {
-        panel.hidden = true;
-        code.textContent = "";
-        return;
-    }
-
-    panel.hidden = false;
-    code.textContent = `${connection.label}: ${connection.value}`;
-}
-
 function renderChallenge(challenge) {
     document.title = `${challenge.title} - HxuuVault`;
 
@@ -130,7 +90,7 @@ function renderChallenge(challenge) {
     $("solves").textContent = formatSolves(challenge.solves);
     $("author").textContent = challenge.author;
     $("status").textContent = challenge.status || "Archived";
-    $("description").textContent = challenge.description;
+    $("description").innerHTML = challenge.description.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
     $("stat-event").textContent = challenge.event;
     $("stat-difficulty").textContent = challenge.difficulty;
@@ -141,8 +101,6 @@ function renderChallenge(challenge) {
     thumbnail.alt = challenge.thumbnailAlt;
 
     renderTopics(challenge.topics);
-    renderFiles(challenge.files);
-    renderConnection(challenge.connection);
     renderLinks(challenge.links);
     renderHints(challenge.hints);
 

@@ -113,7 +113,7 @@ function renderCards() {
                             <span>${escapeHTML(challenge.category)}</span>
                             <span>${escapeHTML(challenge.difficulty)}</span>
                         </div>
-                        <p class="challenge-desc">${escapeHTML(challenge.description)}</p>
+                        <p class="challenge-desc">${escapeHTML(challenge.description.replace(/<br>\s*<br>\s*\.?\s*\[Source code\]\([^)]+\)\.?/, ''))}</p>
                     </div>
                 </div>
                 <div class="window-footer">

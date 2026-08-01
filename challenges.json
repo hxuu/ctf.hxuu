@@ -31,7 +31,7 @@
       "author": "hxuu",
       "status": "Inactive",
       "thumbnail": "thumbs/bunian-login.webp",
-      "thumbnailAlt": "A black and dark-purple CRT login terminal with a Node.js prompt, locked session text, and a blinking cursor.",
+      "thumbnailAlt": "Retro ASCII art of a CRT login terminal with a password prompt, a cracked padlock, and a blinking cursor.",
       "description": "Can you log in? A compact Node.js web challenge centered on bypassing login logic. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/bunianCTF/challenge_1-COMPLETE).",
       "sourcePath": "my-ctf-challenges/bunianCTF/challenge_1-COMPLETE",
       "topics": [
@@ -69,7 +69,7 @@
       "author": "hxuu",
       "status": "Inactive",
       "thumbnail": "thumbs/bunian-jail.webp",
-      "thumbnailAlt": "A dark-purple terminal jail cell made of ASCII bars with a Python prompt waiting for input.",
+      "thumbnailAlt": "ASCII art of a prison cell with vertical bars, a Python prompt inside, and a snake escaping through a gap.",
       "description": "Can you escape the jail? Break out of a restricted Python service exposed over netcat. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/bunianCTF/challenge_2-COMPLETE).",
       "sourcePath": "my-ctf-challenges/bunianCTF/challenge_2-COMPLETE",
       "topics": [
@@ -107,7 +107,7 @@
       "author": "hxuu",
       "status": "Inactive",
       "thumbnail": "thumbs/bunian-profile.webp",
-      "thumbnailAlt": "A grayscale profile editor inside a dark-purple terminal window with an exposed user id field.",
+      "thumbnailAlt": "ASCII art of a user profile card with an exposed user id field and a magnifying glass zooming in on it.",
       "description": "Grandma asks you to change her profile. Inspect the Flask profile flow and find the authorization mistake. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/bunianCTF/challenge_3-COMPLETE).",
       "sourcePath": "my-ctf-challenges/bunianCTF/challenge_3-COMPLETE",
       "topics": [
@@ -145,7 +145,7 @@
       "author": "hxuu",
       "status": "Inactive",
       "thumbnail": "thumbs/bunian-fileread.webp",
-      "thumbnailAlt": "A dark terminal file browser showing purple directory traversal traces and a protected file marker.",
+      "thumbnailAlt": "ASCII art of a terminal folder tree with a dotted traversal route leading to a locked flag file.",
       "description": "Can you read the target file from the webserver? A server-side file read challenge in the LFI/path traversal family. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/bunianCTF/challenge_4-COMPLETE).",
       "sourcePath": "my-ctf-challenges/bunianCTF/challenge_4-COMPLETE",
       "topics": [
@@ -183,7 +183,7 @@
       "author": "hxuu",
       "status": "Inactive",
       "thumbnail": "thumbs/bunian-sqli.webp",
-      "thumbnailAlt": "A purple-on-black SQLite console with a blog table, query fragments, and a highlighted flag table name.",
+      "thumbnailAlt": "ASCII art of an SQLite console with a SELECT query, table rows, and a highlighted flags table row.",
       "description": "The target data lives in a SQLite table. Find the SQL injection in the blog-style application and retrieve it. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/bunianCTF/challenge_5-COMPLETE).",
       "sourcePath": "my-ctf-challenges/bunianCTF/challenge_5-COMPLETE",
       "topics": [
@@ -221,7 +221,7 @@
       "author": "hxuu",
       "status": "Active",
       "thumbnail": "thumbs/bunian-boot2root.webp",
-      "thumbnailAlt": "A dark-purple terminal network scan of a virtual machine with user and root privilege markers.",
+      "thumbnailAlt": "ASCII art of a network scan of a machine outline with user and root shells connected by a privilege escalation arrow.",
       "description": "A boot2root virtual machine where the goal is to find the user flag and then escalate privileges to root. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/bunianCTF/challenge_6).",
       "sourcePath": "my-ctf-challenges/bunianCTF/challenge_6",
       "topics": [
@@ -255,7 +255,7 @@
       "author": "hxuu",
       "status": "Inactive",
       "thumbnail": "thumbs/clawtheflag-webfinger.webp",
-      "thumbnailAlt": "A black-and-purple Moodle-style admin console with WebFinger requests flowing into an internal endpoint.",
+      "thumbnailAlt": "ASCII art of a web admin console with WebFinger request arrows flowing into an internal localhost endpoint.",
       "description": "A Moodle-inspired web challenge around CVE-2025-26529, WebFinger URL handling, SSRF-style fetch behavior, log poisoning, and privileged endpoint access. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/clawtheflag/moodle-cve).",
       "sourcePath": "my-ctf-challenges/clawtheflag/moodle-cve",
       "topics": [
@@ -294,7 +294,7 @@
       "author": "hxuu",
       "status": "Deployed",
       "thumbnail": "thumbs/ingehack-mithridatum.webp",
-      "thumbnailAlt": "A dark-purple terminal showing GitHub documentation cache headers and a poisoned response marker.",
+      "thumbnailAlt": "ASCII art of a docs page with cache headers and a response marked as poisoned.",
       "description": "My friends know how much I like docs. A web challenge about GitHub cache poisoning through a documentation cache layer. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/IngeHack-2k26-Challenges-Public/web/mithridatum).",
       "sourcePath": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum",
       "topics": [
@@ -328,7 +328,7 @@
       "author": "hxuu",
       "status": "Deployed",
       "thumbnail": "thumbs/ingehack-mithridatum-revenge.webp",
-      "thumbnailAlt": "A black terminal Git log where forged commit authorship is highlighted in dark purple.",
+      "thumbnailAlt": "ASCII art of a git log graph with a highlighted commit showing forged authorship.",
       "description": "Nothing to be said... A harder follow-up around imposter commits, forged authorship, and poisoning Git history. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/IngeHack-2k26-Challenges-Public/web/mithridatum-revenge).",
       "sourcePath": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/mithridatum-revenge",
       "topics": [
@@ -362,7 +362,7 @@
       "author": "hxuu",
       "status": "Deployed",
       "thumbnail": "thumbs/ingehack-rumpelstiltskin.webp",
-      "thumbnailAlt": "A purple CRT browser frame showing window.open, an OAuth page, and window.name persistence across tabs.",
+      "thumbnailAlt": "ASCII art of browser tabs sharing a window name with an OAuth popup and a small imp watching.",
       "description": "When the first Child is born, the imp returns. A browser challenge about frame hijacking, window.open, shared browser contexts, and window.name persistence. <br><br>[Source code](https://github.com/hxuu/my-ctf-challenges/blob/master/IngeHack-2k26-Challenges-Public/web/rumpelstiltskin).",
       "sourcePath": "my-ctf-challenges/IngeHack-2k26-Challenges-Public/web/rumpelstiltskin",
       "topics": [
